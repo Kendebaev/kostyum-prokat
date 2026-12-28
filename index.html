@@ -273,7 +273,7 @@ dialog::backdrop { background: var(--scrim); }
 .pick label.group input:checked + .row { background: var(--sunken); box-shadow: inset 0 0 0 2px var(--ink); border-radius: 11px; }
 .pick label.group input:focus-visible + .row { outline-offset: -3px; border-radius: 11px; }
 .pick b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
-.units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 12px 12px; }
+.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; padding: 0 12px 12px; }
 .units label { position: relative; }
 .unit { display: grid; place-items: center; align-content: center; min-height: 48px; border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 600; font-size: 15px; line-height: 1.15; }
 .unit small { font-size: 12px; font-weight: 500; color: var(--muted); }
@@ -553,13 +553,28 @@ dialog::backdrop { background: var(--scrim); }
       }
     }
     add(4, 'Аяз Ата со снежинками', 'Красный, новый', 'snow');
-    add(1, 'Аяз Ата Қар', 'Старый, чуть розовый воротник', 'pink', 'flaw');
+    add(1, 'Аяз Ата со снежинками', 'Старый, чуть розовый воротник', 'pink', 'flaw');
+    out[4].num = 5;
     add(2, 'Аяз Ата красный', 'Обычный', 'red');
-    add(1, 'Бу Аяз Ата', '', 'dark');
+    add(1, 'Велюр Аяз Ата', '', 'dark');
     add(1, 'Аяз Ата Көк', 'Синий', 'blue');
     add(1, 'Ақшақар Көк', 'Синяя Снегурочка', 'blue');
     add(1, 'Ақшақар Ақ', 'Белая Снегурочка', 'white');
     return out;
+  }
+
+  // Один раз переносит названия в уже сохранённых данных. Брони привязаны к id и не меняются
+  function migrate(d) {
+    if (d.v >= 2) return d;
+    d.costumes.forEach(function (c) {
+      if (c.id === 's5' && c.name === 'Аяз Ата Қар') {
+        c.num = d.costumes.reduce(function (m, x) { return x.name === 'Аяз Ата со снежинками' ? Math.max(m, x.num) : m; }, 0) + 1;
+        c.name = 'Аяз Ата со снежинками';
+      }
+      if (c.id === 's8' && c.name === 'Бу Аяз Ата') c.name = 'Велюр Аяз Ата';
+    });
+    d.v = 2;
+    return d;
   }
 
   function load() {
@@ -568,14 +583,14 @@ dialog::backdrop { background: var(--scrim); }
       raw = localStorage.getItem(KEY);
       if (raw) {
         var d = JSON.parse(raw);
-        if (d && Array.isArray(d.costumes) && Array.isArray(d.bookings)) return d;
+        if (d && Array.isArray(d.costumes) && Array.isArray(d.bookings)) return migrate(d);
         throw new Error('bad data');
       }
     } catch (e) {
       // Повреждённые данные не выбрасываем, а откладываем в отдельный ключ
       try { if (raw) localStorage.setItem(KEY + '-broken', raw); } catch (e2) {}
     }
-    return { costumes: seed(), bookings: [] };
+    return { v: 2, costumes: seed(), bookings: [] };
   }
 
   function save() {
@@ -1054,7 +1069,9 @@ dialog::backdrop { background: var(--scrim); }
       return '<input type="radio" name="costumeId" value="' + c.id + '"' + (c.id === selected ? ' checked' : '') + ' aria-label="' + esc(labelOf(c)) + ', ' + info(c).text + '">';
     }
     $('f-pick').innerHTML = groups().map(function (g) {
-      var c = g.items[0], note = c.note ? '<span class="sub">' + esc(c.note) + '</span>' : '';
+      var c = g.items[0];
+      var notes = (c.note ? [c.note] : []).concat(g.items.filter(function (x) { return x.note && x.note !== c.note; }).map(function (x) { return '№' + x.num + ': ' + x.note; }));
+      var note = notes.map(function (t) { return '<span class="sub" style="display:block">' + esc(t) + '</span>'; }).join('');
       if (g.items.length === 1) {
         var i = info(c);
         return '<label class="group">' + radio(c) + '<div class="row">' + coat(c.coat) + '<div><b>' + esc(labelOf(c)) + '</b>' + note + '</div><span class="tag ' + (i.free && !i.soft ? 'free' : 'no') + '">' + i.text + '</span></div></label>';
