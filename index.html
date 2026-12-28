@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef2f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10171d" media="(prefers-color-scheme: dark)">
+<title>Прокат костюмов</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M13 9h14l7 25H6z' fill='%23b4232c' stroke='%23b4232c' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M18 9h4v20h-4zM5 29h30l1 6H4z' fill='%23fff'/%3E%3Crect x='11' y='5' width='18' height='7' rx='3.5' fill='%23fff' stroke='%23b8c4cd'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #eef2f5;
+  --surface: #ffffff;
+  --sunken: #f4f7f9;
+  --line: #d5dde3;
+  --line-strong: #87949e;
+  --ink: #17212a;
+  --muted: #55636e;
+  --accent: #ab2029;
+  --accent-ink: #ffffff;
+  --danger: #a51d26;
+  --focus: #1d5fae;
+  --booked-bg: #fbe39a;  --booked-ink: #5a3f00;
+  --issued-bg: #cfe2fb;  --issued-ink: #113f77;
+  --returned-bg: #c8ecd3; --returned-ink: #114d27;
+  --coat-line: #aab6bf;
+  --scrim: rgba(16, 26, 34, .5);
+  --r: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10171d;
+    --surface: #1a232b;
+    --sunken: #222d36;
+    --line: #313e48;
+    --line-strong: #7b8a96;
+    --ink: #e9eff3;
+    --muted: #a3b1bc;
+    --accent: #c9343d;
+    --accent-ink: #ffffff;
+    --danger: #ff9a9f;
+    --focus: #8bbcf7;
+    --booked-bg: #5c4407;  --booked-ink: #ffe59a;
+    --issued-bg: #1c4576;  --issued-ink: #d5e7ff;
+    --returned-bg: #1d5233; --returned-ink: #cdf3d9;
+    --coat-line: #6b7a86;
+    --scrim: rgba(0, 0, 0, .65);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+body.locked { overflow: hidden; }
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select, .chip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+main.wrap { padding-top: calc(12px + env(safe-area-inset-top)); }
+
+/* Кнопки */
+.btn {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.btn:active { background: var(--sunken); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:active { filter: brightness(.9); }
+.btn.danger { color: var(--danger); }
+.btn.wide { width: 100%; }
+
+/* Касса */
+.cash {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.cash > div { padding: 10px 14px; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.cash > div:nth-child(odd) { border-right: 1px solid var(--line); }
+.cash > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.cash dt { font-size: 13px; color: var(--muted); }
+.cash dd { font-size: 21px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.tools { display: flex; gap: 8px; margin-top: 10px; }
+.tools .btn:first-child { flex: 1; }
+
+.search { margin-top: 10px; }
+
+.field-input, .search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-size: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.search input { min-height: 44px; }
+.field-input::placeholder, .search input::placeholder { color: var(--muted); opacity: 1; }
+select.field-input, .status-select {
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-size: 6px 6px;
+  background-position: right 19px center, right 13px center;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+textarea.field-input { min-height: 84px; resize: vertical; }
+
+/* Фильтры */
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  margin: 0 -16px;
+  padding: 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip .n { margin-left: 5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .8; }
+
+/* Список броней */
+.day { font-size: 17px; font-weight: 700; margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.filters + section .day:first-child { margin-top: 4px; }
+.day span { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.card-top { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.card h3 { font-size: 17px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+.card .time { font-size: 21px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sub { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.late { color: var(--danger); font-weight: 600; }
+.client { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; margin-top: 8px; }
+.client b { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.client a, .client .tel { display: inline-flex; align-items: center; min-height: 44px; font-variant-numeric: tabular-nums; }
+.client a { color: var(--focus); font-weight: 600; }
+.client .tel { color: var(--muted); }
+
+.statuses { display: grid; grid-template-columns: 1.32fr 1fr 1fr; gap: 3px; padding: 3px; background: var(--sunken); border: 1px solid var(--line); border-radius: var(--r); }
+.statuses button { min-height: 44px; border: 0; padding: 0 2px; border-radius: 9px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.statuses [aria-pressed="true"].booked { background: var(--booked-bg); color: var(--booked-ink); }
+.statuses [aria-pressed="true"].issued { background: var(--issued-bg); color: var(--issued-ink); }
+.statuses [aria-pressed="true"].returned { background: var(--returned-bg); color: var(--returned-ink); }
+
+.money { margin: 8px 0; }
+.money li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.money li:last-child { border-bottom: 0; }
+.money strong { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
+.money .sub { display: block; font-variant-numeric: tabular-nums; }
+.money .btn { flex: none; }
+.comment { margin: 0 0 10px; padding: 9px 12px; background: var(--sunken); border-radius: var(--r); font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.actions .btn:first-child { grid-column: 1 / -1; }
+
+.empty { text-align: center; padding: 36px 20px; color: var(--muted); }
+.empty b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+.empty .btn { color: var(--ink); margin-top: 14px; }
+
+/* Костюмы и строки */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.head h1 { font-size: 24px; line-height: 1.2; }
+.row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.coat { width: 40px; height: 40px; display: block; }
+.costume-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 12px; }
+.status-select { width: 100%; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r); padding: 0 36px 0 12px; background-color: var(--surface); font-size: 16px; appearance: none; -webkit-appearance: none; }
+.busy { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.busy li { border-radius: 8px; padding: 7px 10px; font-size: 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.busy .booked { background: var(--booked-bg); color: var(--booked-ink); }
+.busy .issued { background: var(--issued-bg); color: var(--issued-ink); }
+.busy .none { padding: 0; color: var(--muted); }
+
+/* Нижняя панель */
+.bar { position: fixed; inset: auto 0 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.bar .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; padding-top: 10px; padding-bottom: 10px; }
+.tab { min-height: 48px; border: 0; background: none; border-radius: var(--r); font-size: 15px; font-weight: 600; color: var(--muted); padding: 0 4px; }
+.tab[aria-current="page"] { color: var(--ink); background: var(--sunken); }
+.bar .primary { min-height: 48px; padding: 0 18px; font-size: 16px; white-space: nowrap; }
+
+/* Окна */
+dialog { border: 0; padding: 0; color: var(--ink); background: var(--bg); }
+dialog::backdrop { background: var(--scrim); }
+.sheet { width: 100%; max-width: 640px; height: 100dvh; max-height: none; margin: 0 auto; }
+.sheet form { height: 100%; display: flex; flex-direction: column; }
+.sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(8px + env(safe-area-inset-top)) 16px 8px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.sheet-head h2 { font-size: 19px; }
+.sheet-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
+.sheet-foot { flex: none; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.sheet-foot .btn { min-height: 50px; font-size: 17px; }
+.modal { width: min(400px, calc(100% - 32px)); margin: auto; border-radius: var(--r); background: var(--surface); padding: 20px; }
+.modal h2 { font-size: 19px; line-height: 1.25; }
+.modal p { margin-top: 8px; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+.modal .stack { display: grid; gap: 8px; margin-top: 18px; }
+.modal textarea { margin-top: 12px; height: 220px; }
+
+.field { margin-bottom: 18px; min-width: 0; }
+.label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hint { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.err { font-size: 14px; font-weight: 600; color: var(--danger); margin-top: 6px; }
+.err:empty { display: none; }
+[aria-invalid="true"] { border-color: var(--danger); }
+
+.dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
+.dates button { min-height: 56px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 4px 0; line-height: 1.15; }
+.dates b { display: block; font-size: 17px; }
+.dates span { font-size: 13px; color: var(--muted); }
+.dates [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.dates [aria-pressed="true"] span { color: inherit; }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
+.seg label { position: relative; }
+.seg input, .pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg span { display: grid; place-items: center; min-height: 40px; border-radius: 9px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.seg input:checked + span { background: var(--ink); color: var(--bg); }
+.seg input:focus-visible + span, .pick input:focus-visible + .unit, .pick input:focus-visible + .row { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.pick { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; }
+.pick .group { border-bottom: 1px solid var(--line); position: relative; }
+.pick .group:last-child { border-bottom: 0; }
+.pick .row { padding: 9px 12px; min-height: 58px; }
+.pick label.group { display: block; cursor: pointer; }
+.pick label.group input:checked + .row { background: var(--sunken); box-shadow: inset 0 0 0 2px var(--ink); border-radius: 11px; }
+.pick label.group input:focus-visible + .row { outline-offset: -3px; border-radius: 11px; }
+.pick b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 12px 12px; }
+.units label { position: relative; }
+.unit { display: grid; place-items: center; align-content: center; min-height: 48px; border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 600; font-size: 15px; line-height: 1.15; }
+.unit small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.unit.no { background: var(--sunken); border-style: dashed; color: var(--muted); }
+.units input:checked + .unit { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.units input:checked + .unit small { color: inherit; }
+.tag { font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+.tag.free { background: var(--returned-bg); color: var(--returned-ink); }
+.tag.no { background: var(--booked-bg); color: var(--booked-ink); }
+.note { margin-top: 8px; padding: 10px 12px; border-radius: var(--r); font-size: 14px; font-weight: 500; }
+.note.ok { background: var(--returned-bg); color: var(--returned-ink); }
+.note.warn { background: var(--booked-bg); color: var(--booked-ink); }
+
+.rest { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; margin: -4px 0 6px; }
+.rest strong { font-size: 21px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; cursor: pointer; }
+.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); flex: none; }
+
+.colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.colors label { position: relative; }
+.colors input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.colors span { display: grid; justify-items: center; gap: 4px; padding: 8px 2px; min-height: 76px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 12.5px; text-align: center; line-height: 1.15; }
+.colors input:checked + span { box-shadow: inset 0 0 0 2px var(--ink); border-color: var(--ink); }
+.colors input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Уведомление */
+.toast {
+  position: fixed; z-index: 20; left: 16px; right: 16px; margin: 0 auto; max-width: 460px;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 4px 6px 4px 16px;
+  background: var(--ink); color: var(--bg); border-radius: var(--r); font-size: 15px; font-weight: 500;
+}
+.toast button { min-height: 44px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 0 12px; }
+
+@media (max-width: 345px) {
+  .wrap { padding: 0 12px; }
+  .filters { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+  .statuses button { font-size: 12px; }
+  .bar .primary { padding: 0 10px; font-size: 15px; }
+  .cash dd { font-size: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .statuses button, .chip { transition: background-color .15s, color .15s; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- БРОНИ -->
+  <div id="view-bookings">
+    <h1 class="sr">Брони костюмов</h1>
+    <dl class="cash" id="cash" aria-label="Касса"></dl>
+    <div class="tools">
+      <button class="btn" type="button" data-act="export">Экспорт (копировать текст)</button>
+      <button class="btn danger" type="button" data-act="reset">Сбросить</button>
+    </div>
+    <div class="search">
+      <label class="sr" for="q">Поиск по броням</label>
+      <input id="q" type="search" placeholder="Поиск: имя, телефон, костюм" autocomplete="off" enterkeyhint="search">
+    </div>
+    <nav class="filters" id="filters" aria-label="Фильтры по дате"></nav>
+    <section id="list" aria-label="Список"></section>
+  </div>
+
+  <!-- КОСТЮМЫ -->
+  <div id="view-costumes" hidden>
+    <div class="head">
+      <h1>Костюмы</h1>
+      <button class="btn" type="button" data-act="costume-new">Добавить костюм</button>
+    </div>
+    <section id="wardrobe" aria-label="Мой склад"></section>
+  </div>
+</main>
+
+<nav class="bar" aria-label="Разделы">
+  <div class="wrap">
+    <button class="tab" type="button" data-act="tab" data-val="bookings">Брони</button>
+    <button class="btn primary" type="button" data-act="booking-new">+ Новая бронь</button>
+    <button class="tab" type="button" data-act="tab" data-val="costumes">Костюмы</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- ФОРМА БРОНИ -->
+<dialog class="sheet" id="dlg-booking" aria-labelledby="bk-title">
+  <form id="form-booking" novalidate autocomplete="off">
+    <div class="sheet-head">
+      <h2 id="bk-title">Новая бронь</h2>
+      <button class="btn" type="button" data-close>Закрыть</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label class="label" for="f-date">Дата выдачи</label>
+        <div class="dates" id="f-dates"></div>
+        <input class="field-input" type="date" id="f-date" name="date" required>
+        <p class="err" id="e-date"></p>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label class="label" for="f-time">Время забора</label>
+          <input class="field-input" type="time" id="f-time" name="time" required>
+          <p class="err" id="e-time"></p>
+        </div>
+        <fieldset class="field">
+          <legend class="label">Тариф</legend>
+          <div class="seg">
+            <label><input type="radio" name="tariff" value="day"><span>Сутки</span></label>
+            <label><input type="radio" name="tariff" value="4h"><span>4 часа</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="hint" id="f-return" style="margin:-10px 0 18px"></p>
+
+      <fieldset class="field" id="fs-costume">
+        <legend class="label">Костюм</legend>
+        <div class="pick" id="f-pick"></div>
+        <div id="f-pick-note" aria-live="polite"></div>
+        <p class="err" id="e-costume"></p>
+      </fieldset>
+
+      <div class="field">
+        <label class="label" for="f-client">Имя клиента</label>
+        <input class="field-input" type="text" id="f-client" name="client" autocapitalize="words" maxlength="80" required>
+        <p class="err" id="e-client"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="f-phone">Телефон</label>
+        <input class="field-input" type="tel" id="f-phone" name="phone" inputmode="tel" maxlength="24" placeholder="Последние 4 цифры или весь номер">
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label class="label" for="f-sum">Сумма аренды (₸)</label>
+          <input class="field-input" type="text" id="f-sum" name="sum" inputmode="numeric" data-money placeholder="0">
+          <p class="err" id="e-sum"></p>
+        </div>
+        <div class="field">
+          <label class="label" for="f-prepay">Предоплата (₸)</label>
+          <input class="field-input" type="text" id="f-prepay" name="prepay" inputmode="numeric" data-money placeholder="0">
+          <p class="err" id="e-prepay"></p>
+        </div>
+      </div>
+      <div class="rest"><span>Остаток к доплате</span><strong id="f-rest">0 ₸</strong></div>
+      <label class="check" id="f-paid-row"><input type="checkbox" name="paid" id="f-paid">Доплата получена</label>
+
+      <div class="field" style="margin-top:14px;margin-bottom:4px">
+        <label class="label" for="f-deposit">Залог (₸)</label>
+        <input class="field-input" type="text" id="f-deposit" name="deposit" inputmode="numeric" data-money placeholder="0">
+      </div>
+      <label class="check"><input type="checkbox" name="depIn" id="f-dep-in">Залог получен</label>
+      <label class="check"><input type="checkbox" name="depOut" id="f-dep-out">Залог возвращён</label>
+
+      <div class="field" style="margin-top:14px">
+        <label class="label" for="f-comment">Комментарий</label>
+        <textarea class="field-input" id="f-comment" name="comment" maxlength="500" placeholder="Например: постоянный клиент"></textarea>
+      </div>
+    </div>
+    <div class="sheet-foot"><button class="btn primary wide" type="submit">Сохранить бронь</button></div>
+  </form>
+</dialog>
+
+<!-- ФОРМА КОСТЮМА -->
+<dialog class="sheet" id="dlg-costume" aria-labelledby="cs-title">
+  <form id="form-costume" novalidate autocomplete="off">
+    <div class="sheet-head">
+      <h2 id="cs-title">Новый костюм</h2>
+      <button class="btn" type="button" data-close>Закрыть</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label class="label" for="c-name">Название</label>
+        <input class="field-input" type="text" id="c-name" name="name" maxlength="60" placeholder="Например: Ақшақар Көк" required>
+        <p class="err" id="e-name"></p>
+      </div>
+      <div class="field" id="c-qty-field">
+        <label class="label" for="c-qty">Сколько штук</label>
+        <input class="field-input" type="number" id="c-qty" name="qty" inputmode="numeric" min="1" max="30" value="1">
+        <p class="err" id="e-qty"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="c-status">Статус</label>
+        <select class="field-input" id="c-status" name="status"></select>
+      </div>
+      <div class="field">
+        <label class="label" for="c-note">Описание или нюанс</label>
+        <input class="field-input" type="text" id="c-note" name="note" maxlength="120" placeholder="Например: слегка розовый воротник">
+      </div>
+      <fieldset class="field">
+        <legend class="label">Цвет</legend>
+        <div class="colors" id="c-colors"></div>
+      </fieldset>
+      <button class="btn danger wide" type="button" id="c-delete">Удалить костюм</button>
+    </div>
+    <div class="sheet-foot"><button class="btn primary wide" type="submit">Сохранить костюм</button></div>
+  </form>
+</dialog>
+
+<!-- ПОДТВЕРЖДЕНИЕ -->
+<dialog class="modal" id="dlg-ask" aria-labelledby="ask-title">
+  <h2 id="ask-title"></h2>
+  <p id="ask-text"></p>
+  <textarea class="field-input" id="ask-copy" readonly hidden aria-label="Текст для копирования"></textarea>
+  <div class="stack" id="ask-buttons"></div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Константы ---------- */
+  var KEY = 'kostyum-prokat-v1';
+  var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  var WEEK = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+  var WD = ['вс','пн','вт','ср','чт','пт','сб'];
+  var STATUS = { booked: 'Забронировано', issued: 'Выдан', returned: 'Возвращён' };
+  var CSTATUS = { ready: 'Готов', wash: 'В стирке', flaw: 'Есть нюанс', repair: 'В ремонте' };
+  var COATS = {
+    snow:  { label: 'Красный, снежинки', body: '#b4232c', trim: '#ffffff', snow: true },
+    red:   { label: 'Красный', body: '#b4232c', trim: '#ffffff' },
+    pink:  { label: 'Розовый воротник', body: '#a12b33', trim: '#ffffff', collar: '#f3b3bd' },
+    dark:  { label: 'Тёмно-красный', body: '#7c2026', trim: '#ece4d8' },
+    blue:  { label: 'Синий', body: '#1f58a8', trim: '#ffffff' },
+    white: { label: 'Белый', body: '#ffffff', trim: '#dfe8ef' },
+    other: { label: 'Другой', body: '#7d8b96', trim: '#ffffff' }
+  };
+  var HOUR = 3600000;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Даты ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function hm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function at(date, time) {
+    var a = date.split('-').map(Number), t = (time || '00:00').split(':').map(Number);
+    return new Date(a[0], a[1] - 1, a[2], t[0], t[1]);
+  }
+  function short(d) { return d.getDate() + ' ' + MON[d.getMonth()]; }
+  function shortDT(d) { return short(d) + ' ' + hm(d); }
+
+  // Сезон: в январе и феврале это ещё прошлый декабрь
+  var today = new Date();
+  var SEASON = today.getMonth() <= 1 ? today.getFullYear() - 1 : today.getFullYear();
+  var DAYS = [SEASON + '-12-28', SEASON + '-12-29', SEASON + '-12-30', SEASON + '-12-31', (SEASON + 1) + '-01-01'];
+  var EVE = DAYS[3];
+
+  /* ---------- Деньги и текст ---------- */
+  function digits(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
+  function num(v) { return Math.min(parseInt(digits(v), 10) || 0, 999999999); }
+  function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
+  function kzt(n) { return group(n) + '\u00a0₸'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function plural(n, one, few, many) {
+    var a = n % 10, b = n % 100;
+    return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many);
+  }
+  function bookingsWord(n) { return plural(n, 'бронь', 'брони', 'броней'); }
+
+  /* ---------- Данные ---------- */
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+  function seed() {
+    var out = [];
+    function add(count, name, note, coat, status) {
+      for (var i = 1; i <= count; i++) {
+        out.push({ id: 's' + (out.length + 1), name: name, num: i, note: note, coat: coat, status: status || 'ready' });
+      }
+    }
+    add(4, 'Аяз Ата со снежинками', 'Красный, новый', 'snow');
+    add(1, 'Аяз Ата Қар', 'Старый, чуть розовый воротник', 'pink', 'flaw');
+    add(2, 'Аяз Ата красный', 'Обычный', 'red');
+    add(1, 'Бу Аяз Ата', '', 'dark');
+    add(1, 'Аяз Ата Көк', 'Синий', 'blue');
+    add(1, 'Ақшақар Көк', 'Синяя Снегурочка', 'blue');
+    add(1, 'Ақшақар Ақ', 'Белая Снегурочка', 'white');
+    return out;
+  }
+
+  function load() {
+    var raw = null;
+    try {
+      raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.costumes) && Array.isArray(d.bookings)) return d;
+        throw new Error('bad data');
+      }
+    } catch (e) {
+      // Повреждённые данные не выбрасываем, а откладываем в отдельный ключ
+      try { if (raw) localStorage.setItem(KEY + '-broken', raw); } catch (e2) {}
+    }
+    return { costumes: seed(), bookings: [] };
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
+    catch (e) {
+      ask('Не удалось сохранить', 'Браузер не даёт записать данные. Возможно, включён приватный режим или закончилась память. Скопируйте список через «Экспорт», чтобы не потерять его.', [{ label: 'Понятно', value: true }]);
+      return false;
+    }
+  }
+
+  var db = load();
+  var ui = { tab: 'bookings', filter: 'all', q: '' };
+
+  /* ---------- Логика броней ---------- */
+  function costume(id) { return db.costumes.find(function (c) { return c.id === id; }); }
+  function booking(id) { return db.bookings.find(function (b) { return b.id === id; }); }
+  function labelOf(c) {
+    var many = db.costumes.some(function (x) { return x.id !== c.id && x.name === c.name; });
+    return c.name + (many || c.num > 1 ? ' №' + c.num : '');
+  }
+  function bookingLabel(b) { var c = costume(b.costumeId); return c ? labelOf(c) : (b.costumeLabel || 'Костюм удалён'); }
+
+  function start(b) { return at(b.date, b.time); }
+  function endOf(date, time, tariff) {
+    var s = at(date, time);
+    if (tariff === '4h') return new Date(s.getTime() + 4 * HOUR);
+    return new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1, s.getHours(), s.getMinutes());
+  }
+  function end(b) { return endOf(b.date, b.time, b.tariff); }
+  function isLate(b) { return b.status === 'issued' && end(b) < new Date(); }
+  // Пока костюм у клиента и срок вышел, он всё ещё занят
+  function busyEnd(b) { var e = end(b), n = new Date(); return b.status === 'issued' && e < n ? n : e; }
+  function byTime(a, b) { return start(a) - start(b) || (a.created || 0) - (b.created || 0); }
+  function activeFor(costumeId, exceptId) {
+    return db.bookings.filter(function (b) {
+      return b.costumeId === costumeId && b.status !== 'returned' && b.id !== exceptId;
+    }).sort(byTime);
+  }
+  function conflict(costumeId, from, to, exceptId) {
+    return activeFor(costumeId, exceptId).find(function (b) { return start(b) < to && busyEnd(b) > from; });
+  }
+  function rest(b) { return Math.max(0, b.sum - b.prepay); }
+  function due(b) { return b.paid ? 0 : rest(b); }
+  function period(b) {
+    var s = start(b), e = end(b);
+    return shortDT(s) + ' – ' + (iso(s) === iso(e) ? hm(e) : shortDT(e));
+  }
+
+  // Свободные окна костюма в течение одного дня
+  function gaps(costumeId, date) {
+    var d0 = at(date), d1 = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + 1);
+    var cur = d0, out = [];
+    activeFor(costumeId).forEach(function (b) {
+      var s = start(b), e = busyEnd(b);
+      if (e <= d0 || s >= d1) return;
+      if (s > cur) out.push([cur, s]);
+      if (e > cur) cur = e;
+    });
+    if (cur < d1) out.push([cur, d1]);
+    return { list: out, d0: d0, d1: d1, whole: out.length === 1 && +out[0][0] === +d0 && +out[0][1] === +d1 };
+  }
+  function gapText(g) {
+    if (g.whole) return 'весь день';
+    return g.list.map(function (x) {
+      if (+x[0] === +g.d0) return 'до ' + hm(x[1]);
+      if (+x[1] === +g.d1) return 'с ' + hm(x[0]);
+      return hm(x[0]) + '–' + hm(x[1]);
+    }).join(', ');
+  }
+
+  function groups() {
+    var map = {}, out = [];
+    db.costumes.forEach(function (c) {
+      var k = '$' + c.name;
+      if (!map[k]) { map[k] = { name: c.name, items: [] }; out.push(map[k]); }
+      map[k].items.push(c);
+    });
+    out.forEach(function (g) { g.items.sort(function (a, b) { return a.num - b.num; }); });
+    return out;
+  }
+
+  function phoneText(p) {
+    var d = digits(p);
+    return d.length > 0 && d.length <= 4 ? '…' + d : p;
+  }
+
+  /* ---------- Тексты для WhatsApp ---------- */
+  function whatsappText(b) {
+    var c = costume(b.costumeId), s = start(b), lines = [];
+    lines.push('*Выдача: ' + bookingLabel(b) + '*');
+    if (c && c.note) lines.push('Описание: ' + c.note);
+    lines.push('Забрать: ' + short(s) + ' (' + WD[s.getDay()] + ') в ' + b.time);
+    lines.push('Срок: ' + (b.tariff === '4h' ? '4 часа' : 'сутки') + ', вернуть до ' + shortDT(end(b)));
+    lines.push('Клиент: ' + b.client);
+    if (b.phone) lines.push('Телефон: ' + phoneText(b.phone));
+    lines.push(due(b) ? 'Взять доплату: ' + kzt(due(b)) : 'Доплата: не нужна');
+    if (b.deposit) {
+      lines.push(b.depOut ? 'Залог: ' + kzt(b.deposit) + ', возвращён'
+        : b.depIn ? 'Залог: ' + kzt(b.deposit) + ', уже получен'
+        : 'Взять залог: ' + kzt(b.deposit));
+    } else lines.push('Залог: без залога');
+    if (b.comment) lines.push('Комментарий: ' + b.comment);
+    return lines.join('\n').replace(/\u00a0/g, ' ');
+  }
+
+  function exportText(items) {
+    var lines = ['*Брони костюмов* (' + items.length + ')'], day = '';
+    var i = 0;
+    items.forEach(function (b) {
+      if (b.date !== day) {
+        day = b.date;
+        var d = at(day);
+        lines.push('', '*' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' + WEEK[d.getDay()] + '*');
+        i = 0;
+      }
+      i++;
+      lines.push(i + '. ' + b.time + ' ' + bookingLabel(b) + ', ' + (b.tariff === '4h' ? '4 часа' : 'сутки'));
+      var info = [b.client + (b.phone ? ' ' + phoneText(b.phone) : '')];
+      info.push(due(b) ? 'доплата ' + kzt(due(b)) : 'оплачено');
+      if (b.deposit) info.push('залог ' + kzt(b.deposit) + (b.depOut ? ' возвращён' : b.depIn ? ' получен' : ''));
+      info.push(STATUS[b.status].toLowerCase());
+      lines.push('   ' + info.join(', '));
+    });
+    return lines.join('\n').replace(/\u00a0/g, ' ');
+  }
+
+  function freeText() {
+    var lines = ['*Свободные костюмы на ' + short(at(EVE)) + '*'];
+    freeOnEve().free.forEach(function (x) {
+      lines.push('• ' + labelOf(x.c) + ': ' + gapText(x.g) + (x.c.status === 'wash' || x.c.status === 'repair' ? ' (' + CSTATUS[x.c.status].toLowerCase() + ')' : ''));
+    });
+    return lines.join('\n');
+  }
+
+  function freeOnEve() {
+    var free = [], busy = [];
+    groups().forEach(function (gr) {
+      gr.items.forEach(function (c) {
+        var g = gaps(c.id, EVE);
+        (g.list.length ? free : busy).push({ c: c, g: g });
+      });
+    });
+    return { free: free, busy: busy };
+  }
+
+  function copy(text, okMessage) {
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text;
+      t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(t);
+      t.select();
+      t.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+      if (ok) toast(okMessage);
+      else ask('Скопируйте вручную', 'Браузер не дал доступ к буферу обмена.', [{ label: 'Закрыть', value: true }], text);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMessage); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------- Рисунок костюма ---------- */
+  function coat(kind) {
+    var c = COATS[kind] || COATS.other, line = 'stroke="var(--coat-line)" stroke-width="1"';
+    var flakes = c.snow
+      ? '<g fill="#fff"><circle cx="14" cy="17" r="1.3"/><circle cx="12" cy="24" r="1.3"/><circle cx="26" cy="17" r="1.3"/><circle cx="28" cy="24" r="1.3"/></g>' : '';
+    return '<svg class="coat" viewBox="0 0 40 40" aria-hidden="true">' +
+      '<path d="M14 9h12l7 25H7z" fill="' + c.body + '" ' + line + ' stroke-linejoin="round"/>' + flakes +
+      '<path d="M18.2 10h3.6v20h-3.6z" fill="' + c.trim + '"/>' +
+      '<path d="M7.6 29.5h24.8l1.4 6H6.2z" fill="' + c.trim + '" ' + line + ' stroke-linejoin="round"/>' +
+      '<rect x="11" y="5" width="18" height="7" rx="3.5" fill="' + (c.collar || c.trim) + '" ' + line + '/></svg>';
+  }
+
+  /* ---------- Отрисовка ---------- */
+  function visible() {
+    var q = ui.q.trim().toLowerCase(), qd = digits(q);
+    return db.bookings.filter(function (b) {
+      if (ui.filter !== 'all' && ui.filter !== 'free' && b.date !== ui.filter) return false;
+      if (!q) return true;
+      var text = [b.client, b.phone, bookingLabel(b), b.comment].join(' ').toLowerCase();
+      return text.indexOf(q) >= 0 || (qd.length > 1 && !/[a-zа-яёәғқңөұүһі]/i.test(q) && digits(b.phone).indexOf(qd) >= 0);
+    }).sort(byTime);
+  }
+
+  function renderCash() {
+    var pre = 0, owe = 0, all = 0;
+    db.bookings.forEach(function (b) { pre += b.prepay; owe += due(b); all += b.sum; });
+    $('cash').innerHTML = [
+      ['Всего броней', String(db.bookings.length)],
+      ['Общая выручка', kzt(all)],
+      ['Предоплаты получены', kzt(pre)],
+      ['Ещё должны доплатить', kzt(owe)]
+    ].map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
+  }
+
+  function renderFilters() {
+    var items = [['all', 'Все', db.bookings.length]];
+    DAYS.forEach(function (d) {
+      items.push([d, short(at(d)), db.bookings.filter(function (b) { return b.date === d; }).length]);
+    });
+    items.push(['free', 'Свободные на 31 дек', null]);
+    var left = $('filters').scrollLeft;
+    $('filters').innerHTML = items.map(function (x) {
+      return '<button class="chip" type="button" data-act="filter" data-val="' + x[0] + '" aria-pressed="' + (ui.filter === x[0]) + '">' +
+        x[1] + (x[2] ? '<span class="n">' + x[2] + '</span>' : '') + '</button>';
+    }).join('');
+    $('filters').scrollLeft = left;
+  }
+
+  function cardHTML(b) {
+    var c = costume(b.costumeId), d = digits(b.phone), left = due(b), owed = rest(b);
+    var tel = !b.phone ? '' : d.length >= 10
+      ? '<a href="tel:' + (b.phone.trim().charAt(0) === '+' ? '+' : '') + d + '">' + esc(b.phone) + '</a>'
+      : '<span class="tel">тел. ' + esc(phoneText(b.phone)) + '</span>';
+    var pay = b.sum
+      ? '<li><div><strong>' + (left ? 'Доплатить ' + kzt(left) : 'Оплачено полностью') + '</strong>' +
+        '<span class="sub">Аренда ' + kzt(b.sum) + ', предоплата ' + kzt(b.prepay) + '</span></div>' +
+        (left ? '<button class="btn" type="button" data-act="paid" data-id="' + b.id + '">Получено</button>' : '') + '</li>'
+      : '<li><div><strong>Сумма не указана</strong></div></li>';
+    var dep = b.deposit
+      ? '<li><div><strong>Залог ' + kzt(b.deposit) + '</strong><span class="sub">' + (b.depOut ? 'Возвращён клиенту' : b.depIn ? 'Получен, нужно вернуть' : 'Ещё не получен') + '</span></div>' +
+        (b.depOut ? '' : '<button class="btn" type="button" data-act="' + (b.depIn ? 'dep-out' : 'dep-in') + '" data-id="' + b.id + '">' + (b.depIn ? 'Вернул' : 'Получен') + '</button>') + '</li>'
+      : '<li><div><span class="sub">Без залога</span></div></li>';
+    return '<article class="card">' +
+      '<div class="card-top">' + coat(c ? c.coat : 'other') +
+        '<div><h3>' + esc(bookingLabel(b)) + '</h3><p class="sub' + (isLate(b) ? ' late' : '') + '">' +
+          (b.tariff === '4h' ? '4 часа' : 'Сутки') + (isLate(b) ? ', просрочен: ждали ' : ', вернуть до ') + shortDT(end(b)) + '</p></div>' +
+        '<div class="time">' + esc(b.time) + '</div></div>' +
+      '<div class="client"' + (tel ? '' : ' style="margin-bottom:10px"') + '><b>' + esc(b.client) + '</b>' + tel + '</div>' +
+      '<div class="statuses" role="group" aria-label="Статус брони">' + Object.keys(STATUS).map(function (s) {
+        return '<button type="button" class="' + s + '" data-act="status" data-id="' + b.id + '" data-val="' + s + '" aria-pressed="' + (b.status === s) + '">' + STATUS[s] + '</button>';
+      }).join('') + '</div>' +
+      '<ul class="money">' + pay + dep + '</ul>' +
+      (b.comment ? '<p class="comment">' + esc(b.comment) + '</p>' : '') +
+      '<div class="actions">' +
+        '<button class="btn" type="button" data-act="wa" data-id="' + b.id + '">Копировать для WhatsApp</button>' +
+        '<button class="btn" type="button" data-act="edit" data-id="' + b.id + '">Редактировать</button>' +
+        '<button class="btn danger" type="button" data-act="delete" data-id="' + b.id + '">Удалить</button>' +
+      '</div></article>';
+  }
+
+  function dayHead(d, right) {
+    return '<h2 class="day">' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' + WEEK[d.getDay()] + '<span>' + right + '</span></h2>';
+  }
+
+  function renderFree() {
+    var r = freeOnEve(), q = ui.q.trim().toLowerCase();
+    function match(x) { return !q || (labelOf(x.c) + ' ' + x.c.note).toLowerCase().indexOf(q) >= 0; }
+    var free = r.free.filter(match), busy = r.busy.filter(match);
+    var html = '<h2 class="day">Свободны 31 декабря<span>' + free.length + ' из ' + (free.length + busy.length) + '</span></h2>';
+    if (!free.length) html += '<div class="empty"><b>Свободных нет</b>' + (q ? 'По этому запросу ничего не нашлось.' : 'Все костюмы на 31 декабря заняты.') + '</div>';
+    html += free.map(function (x) {
+      var st = x.c.status === 'wash' || x.c.status === 'repair' ? ', сейчас ' + CSTATUS[x.c.status].toLowerCase() : '';
+      return '<div class="card"><div class="row">' + coat(x.c.coat) + '<div><h3>' + esc(labelOf(x.c)) + '</h3><p class="sub">Свободен ' + gapText(x.g) + st + '</p></div>' +
+        '<button class="btn" type="button" data-act="book-eve" data-id="' + x.c.id + '" aria-label="Забронировать ' + esc(labelOf(x.c)) + '">Бронь</button></div></div>';
+    }).join('');
+    if (busy.length) {
+      html += '<h2 class="day">Заняты весь день<span>' + busy.length + '</span></h2>' + busy.map(function (x) {
+        return '<div class="card"><div class="row">' + coat(x.c.coat) + '<div><h3>' + esc(labelOf(x.c)) + '</h3></div></div></div>';
+      }).join('');
+    }
+    return html;
+  }
+
+  function renderList() {
+    if (ui.filter === 'free') { $('list').innerHTML = renderFree(); return; }
+    var items = visible(), html = '', day = '';
+    if (!items.length) {
+      if (ui.q.trim()) html = '<div class="empty"><b>Ничего не нашлось</b>Проверьте имя или цифры телефона.<br><button class="btn" type="button" data-act="clear-q">Очистить поиск</button></div>';
+      else if (ui.filter !== 'all') html = '<div class="empty"><b>На ' + short(at(ui.filter)) + ' броней нет</b>Нажмите «+ Новая бронь», дата подставится сама.</div>';
+      else html = '<div class="empty"><b>Броней пока нет</b>Нажмите «+ Новая бронь», чтобы записать первого клиента.</div>';
+    }
+    items.forEach(function (b) {
+      if (b.date !== day) {
+        day = b.date;
+        html += dayHead(at(day), bookingsWord(items.filter(function (x) { return x.date === day; }).length));
+      }
+      html += cardHTML(b);
+    });
+    $('list').innerHTML = html;
+  }
+
+  function renderWardrobe() {
+    $('wardrobe').innerHTML = !db.costumes.length
+      ? '<div class="empty"><b>Склад пуст</b>Нажмите «Добавить костюм».</div>'
+      : groups().map(function (g) {
+        return g.items.map(function (c) {
+          var act = activeFor(c.id), name = labelOf(c);
+          return '<article class="card"><div class="row">' + coat(c.coat) +
+            '<div><h3>' + esc(name) + '</h3>' + (c.note ? '<p class="sub">' + esc(c.note) + '</p>' : '') + '</div></div>' +
+            '<ul class="busy" aria-label="Занят">' + (act.length ? act.map(function (b) {
+              return '<li class="' + b.status + '">' + (b.status === 'issued' ? 'У клиента: ' : 'Занят: ') + period(b) + ', ' + esc(b.client) + (isLate(b) ? ' (просрочен)' : '') + '</li>';
+            }).join('') : '<li class="none">Броней нет, свободен</li>') + '</ul>' +
+            '<div class="costume-tools"><select class="status-select" data-costume-status="' + c.id + '" aria-label="Статус: ' + esc(name) + '">' +
+            Object.keys(CSTATUS).map(function (s) { return '<option value="' + s + '"' + (c.status === s ? ' selected' : '') + '>' + CSTATUS[s] + '</option>'; }).join('') +
+            '</select><button class="btn" type="button" data-act="costume-edit" data-id="' + c.id + '" aria-label="Изменить ' + esc(name) + '">Изменить</button></div></article>';
+        }).join('');
+      }).join('');
+  }
+
+  function render() {
+    // Запоминаем, где был фокус, чтобы вернуть его после перерисовки
+    var a = document.activeElement, sel = null;
+    if (a && a.dataset && a.dataset.act) {
+      sel = '[data-act="' + a.dataset.act + '"]' + (a.dataset.id ? '[data-id="' + a.dataset.id + '"]' : '') + (a.dataset.val ? '[data-val="' + a.dataset.val + '"]' : '');
+    }
+    $('view-bookings').hidden = ui.tab !== 'bookings';
+    $('view-costumes').hidden = ui.tab !== 'costumes';
+    document.querySelectorAll('.tab').forEach(function (t) {
+      if (t.dataset.val === ui.tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    if (ui.tab === 'bookings') { renderCash(); renderFilters(); renderList(); } else renderWardrobe();
+    if (sel && !document.contains(a)) { var n = document.querySelector(sel); if (n) n.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- Уведомления и вопросы ---------- */
+  var toastTimer;
+  function toast(text, undo) {
+    var t = $('toast');
+    t.textContent = '';
+    var s = document.createElement('span');
+    s.textContent = text;
+    t.appendChild(s);
+    if (undo) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Отменить';
+      b.onclick = function () { t.hidden = true; undo(); };
+      t.appendChild(b);
+    }
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, undo ? 6000 : 2600);
+  }
+
+  // Меняет данные, сохраняет и предлагает отмену
+  function change(message, fn) {
+    var before = JSON.stringify(db);
+    fn();
+    save();
+    render();
+    if (message) toast(message, function () { db = JSON.parse(before); save(); render(); });
+  }
+
+  function ask(title, text, buttons, copyText) {
+    return new Promise(function (resolve) {
+      var d = $('dlg-ask');
+      function finish(value) {
+        d.onclose = null;
+        if (d.open) d.close();
+        lock();
+        resolve(value);
+      }
+      $('ask-title').textContent = title;
+      $('ask-text').textContent = text || '';
+      $('ask-copy').hidden = !copyText;
+      $('ask-copy').value = copyText || '';
+      $('ask-buttons').textContent = '';
+      buttons.forEach(function (x) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn ' + (x.kind || '');
+        b.textContent = x.label;
+        b.onclick = function () { finish(x.value); };
+        $('ask-buttons').appendChild(b);
+      });
+      if (d.open) d.close();
+      d.onclose = function () { if (!d.open) finish(false); };
+      d.showModal();
+      lock();
+      if (copyText) $('ask-copy').select();
+    });
+  }
+
+  function lock() { document.body.classList.toggle('locked', !!document.querySelector('dialog[open]')); }
+
+  /* ---------- Окна с формами ---------- */
+  var F = $('form-booking'), C = $('form-costume');
+  var editingId = null, editingCostume = null, pristine = '';
+
+  function snapshot(form) {
+    return Array.from(form.elements).map(function (e) {
+      return !e.name ? '' : e.type === 'checkbox' || e.type === 'radio' ? (e.checked ? e.name + '=' + e.value : '') : e.value;
+    }).join('|');
+  }
+  function openSheet(dlg, form) {
+    form.querySelectorAll('.err').forEach(function (e) { e.textContent = ''; });
+    form.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+    $('toast').hidden = true;
+    dlg.showModal();
+    form.querySelector('.sheet-body').scrollTop = 0;
+    pristine = snapshot(form);
+    lock();
+  }
+  async function tryClose(dlg) {
+    var form = dlg.querySelector('form');
+    if (snapshot(form) !== pristine) {
+      var ok = await ask('Закрыть без сохранения?', 'Введённые данные пропадут.', [
+        { label: 'Продолжить ввод', value: false, kind: 'primary' },
+        { label: 'Закрыть без сохранения', value: true, kind: 'danger' }
+      ]);
+      if (!ok) return;
+    }
+    dlg.close();
+  }
+  [$('dlg-booking'), $('dlg-costume')].forEach(function (d) {
+    d.addEventListener('cancel', function (e) { if (e.target === d) { e.preventDefault(); tryClose(d); } });
+    d.addEventListener('close', lock);
+    d.querySelector('[data-close]').addEventListener('click', function () { tryClose(d); });
+  });
+
+  function setErr(id, inputId, text) {
+    $(id).textContent = text || '';
+    if (inputId) { if (text) $(inputId).setAttribute('aria-invalid', 'true'); else $(inputId).removeAttribute('aria-invalid'); }
+    return !text;
+  }
+
+  /* ---------- Форма брони ---------- */
+  function defaultDate() {
+    if (DAYS.indexOf(ui.filter) >= 0) return ui.filter;
+    if (ui.filter === 'free') return EVE;
+    var t = iso(new Date());
+    return t > DAYS[0] ? t : DAYS[0];
+  }
+
+  function openBooking(b, preset) {
+    editingId = b ? b.id : null;
+    var v = b || Object.assign({
+      date: defaultDate(), time: '15:00', tariff: 'day', costumeId: '', client: '', phone: '',
+      sum: 0, prepay: 0, paid: false, deposit: 5000, depIn: false, depOut: false, comment: ''
+    }, preset || {});
+    $('bk-title').textContent = b ? 'Редактировать бронь' : 'Новая бронь';
+    F.date.value = v.date;
+    F.time.value = v.time;
+    F.tariff.value = v.tariff;
+    F.client.value = v.client;
+    F.phone.value = v.phone;
+    F.sum.value = v.sum ? group(v.sum) : '';
+    F.prepay.value = v.prepay ? group(v.prepay) : '';
+    F.deposit.value = group(v.deposit);
+    F.paid.checked = v.paid;
+    F.depIn.checked = v.depIn;
+    F.depOut.checked = v.depOut;
+    F.comment.value = v.comment;
+    renderPick(v.costumeId);
+    syncDates();
+    syncRest();
+    openSheet($('dlg-booking'), F);
+  }
+
+  function picked() { var r = F.querySelector('input[name="costumeId"]:checked'); return r ? r.value : ''; }
+
+  function syncDates() {
+    $('f-dates').innerHTML = DAYS.map(function (d) {
+      var x = at(d);
+      return '<button type="button" data-day="' + d + '" aria-pressed="' + (F.date.value === d) + '" aria-label="' + short(x) + '"><b>' + x.getDate() + '</b><span>' + MON[x.getMonth()] + ', ' + WD[x.getDay()] + '</span></button>';
+    }).join('');
+    $('f-return').textContent = F.date.value && F.time.value ? 'Вернуть до ' + shortDT(endOf(F.date.value, F.time.value, F.tariff.value)) : '';
+  }
+
+  function renderPick(selected) {
+    var ok = F.date.value && F.time.value;
+    var from = ok ? at(F.date.value, F.time.value) : null;
+    var to = ok ? endOf(F.date.value, F.time.value, F.tariff.value) : null;
+    function info(c) {
+      var x = ok ? conflict(c.id, from, to, editingId) : null;
+      if (x) return { free: false, text: 'занят' };
+      if (c.status === 'wash' || c.status === 'repair') return { free: true, text: c.status === 'wash' ? 'стирка' : 'ремонт', soft: true };
+      return { free: true, text: 'свободен' };
+    }
+    function radio(c) {
+      return '<input type="radio" name="costumeId" value="' + c.id + '"' + (c.id === selected ? ' checked' : '') + ' aria-label="' + esc(labelOf(c)) + ', ' + info(c).text + '">';
+    }
+    $('f-pick').innerHTML = groups().map(function (g) {
+      var c = g.items[0], note = c.note ? '<span class="sub">' + esc(c.note) + '</span>' : '';
+      if (g.items.length === 1) {
+        var i = info(c);
+        return '<label class="group">' + radio(c) + '<div class="row">' + coat(c.coat) + '<div><b>' + esc(labelOf(c)) + '</b>' + note + '</div><span class="tag ' + (i.free && !i.soft ? 'free' : 'no') + '">' + i.text + '</span></div></label>';
+      }
+      var n = g.items.filter(function (x) { return info(x).free; }).length;
+      return '<div class="group"><div class="row">' + coat(c.coat) + '<div><b>' + esc(g.name) + '</b>' + note + '</div><span class="tag ' + (n ? 'free' : 'no') + '">' + (n ? 'свободно ' + n + ' из ' + g.items.length : 'все заняты') + '</span></div>' +
+        '<div class="units">' + g.items.map(function (x) {
+          var j = info(x);
+          return '<label>' + radio(x) + '<span class="unit' + (j.free ? '' : ' no') + '">№' + x.num + (j.free && !j.soft ? '' : '<small>' + j.text + '</small>') + '</span></label>';
+        }).join('') + '</div></div>';
+    }).join('') || '<div class="empty">Сначала добавьте костюм на вкладке «Костюмы».</div>';
+    pickNote();
+  }
+
+  function pickNote() {
+    var c = costume(picked()), box = $('f-pick-note');
+    if (!c || !F.date.value || !F.time.value) { box.innerHTML = ''; return; }
+    var from = at(F.date.value, F.time.value), to = endOf(F.date.value, F.time.value, F.tariff.value);
+    var x = conflict(c.id, from, to, editingId), name = esc(labelOf(c));
+    if (x) { box.innerHTML = '<p class="note warn">' + name + ' занят: ' + period(x) + ', ' + esc(x.client) + '</p>'; return; }
+    var extra = '';
+    if (c.status === 'wash' || c.status === 'repair') extra = ' Сейчас ' + CSTATUS[c.status].toLowerCase() + ', проверьте, что успеет.';
+    var near = activeFor(c.id, editingId).filter(function (b) { return b.date === F.date.value || iso(end(b)) === F.date.value; });
+    if (near.length) extra += ' Рядом другая бронь: ' + near.map(period).join('; ') + '.';
+    box.innerHTML = '<p class="note ' + (extra ? 'warn' : 'ok') + '">' + name + ' свободен на это время.' + extra + '</p>';
+  }
+
+  function syncRest() {
+    var s = num(F.sum.value), p = num(F.prepay.value), r = Math.max(0, s - p);
+    $('f-rest').textContent = F.paid.checked && r ? '0\u00a0₸' : kzt(r);
+    $('f-paid-row').hidden = r === 0;
+    if (p > s && s > 0) setErr('e-prepay', 'f-prepay', 'Больше суммы аренды');
+    else setErr('e-prepay', 'f-prepay', '');
+  }
+
+  $('f-dates').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-day]');
+    if (!b) return;
+    F.date.value = b.dataset.day;
+    setErr('e-date', 'f-date', '');
+    syncDates();
+    renderPick(picked());
+    var n = $('f-dates').querySelector('[data-day="' + b.dataset.day + '"]');
+    if (n) n.focus();
+  });
+  F.addEventListener('input', function (e) {
+    var n = e.target.name;
+    if (n === 'date' || n === 'time' || n === 'tariff') { syncDates(); renderPick(picked()); if (n !== 'tariff' && e.target.value) setErr('e-' + n, 'f-' + n, ''); }
+    if (n === 'costumeId') { setErr('e-costume', null, ''); pickNote(); }
+    if (n === 'client' && e.target.value.trim()) setErr('e-client', 'f-client', '');
+    if (n === 'sum') setErr('e-sum', 'f-sum', '');
+    if (n === 'sum' || n === 'prepay' || n === 'paid') syncRest();
+    if (n === 'depOut' && F.depOut.checked) F.depIn.checked = true;
+    if (n === 'depIn' && !F.depIn.checked) F.depOut.checked = false;
+  });
+  // Пробелы в суммах: при вводе убираем, после ввода возвращаем
+  F.querySelectorAll('[data-money]').forEach(function (i) {
+    i.addEventListener('focus', function () { i.value = digits(i.value); });
+    i.addEventListener('blur', function () { i.value = digits(i.value) ? group(num(i.value)) : ''; });
+  });
+
+  F.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var id = picked(), sum = num(F.sum.value), pre = num(F.prepay.value);
+    var checks = [
+      [setErr('e-date', 'f-date', F.date.value ? '' : 'Выберите дату'), 'f-date'],
+      [setErr('e-time', 'f-time', F.time.value ? '' : 'Укажите время'), 'f-time'],
+      [setErr('e-costume', null, id ? '' : 'Выберите костюм'), 'fs-costume'],
+      [setErr('e-client', 'f-client', F.client.value.trim() ? '' : 'Введите имя клиента'), 'f-client'],
+      [setErr('e-sum', 'f-sum', sum || !pre ? '' : 'Укажите сумму'), 'f-sum'],
+      [setErr('e-prepay', 'f-prepay', pre > sum && sum ? 'Больше суммы аренды' : ''), 'f-prepay']
+    ];
+    var bad = checks.find(function (c) { return !c[0]; });
+    if (bad) {
+      var el = $(bad[1]);
+      el.scrollIntoView({ block: 'center' });
+      if (el.matches('input')) el.focus({ preventScroll: true });
+      return;
+    }
+    var x = conflict(id, at(F.date.value, F.time.value), endOf(F.date.value, F.time.value, F.tariff.value), editingId);
+    if (x && F.dataset.busy !== '1') {
+      F.dataset.busy = '1';
+      var go = await ask('Костюм уже занят', labelOf(costume(id)) + '\n' + period(x) + '\nКлиент: ' + x.client, [
+        { label: 'Выбрать другой', value: false, kind: 'primary' },
+        { label: 'Всё равно сохранить', value: true, kind: 'danger' }
+      ]);
+      F.dataset.busy = '';
+      if (!go) { $('fs-costume').scrollIntoView({ block: 'start' }); return; }
+    } else if (x) return;
+
+    var data = {
+      costumeId: id, costumeLabel: labelOf(costume(id)), date: F.date.value, time: F.time.value.slice(0, 5), tariff: F.tariff.value,
+      client: F.client.value.trim(), phone: F.phone.value.trim(), sum: sum, prepay: pre,
+      paid: F.paid.checked && sum > pre, deposit: num(F.deposit.value),
+      depIn: F.depIn.checked, depOut: F.depOut.checked, comment: F.comment.value.trim()
+    };
+    var old = editingId && booking(editingId);
+    if (old) Object.assign(old, data);
+    else db.bookings.push(Object.assign({ id: uid(), status: 'booked', created: Date.now() }, data));
+    // Чтобы новая бронь не спряталась за фильтром или поиском
+    ui.tab = 'bookings';
+    if (ui.filter !== 'all' && ui.filter !== data.date) ui.filter = 'all';
+    if (!old && ui.q) { ui.q = ''; $('q').value = ''; }
+    var saved = save();
+    $('dlg-booking').close();
+    render();
+    if (saved) toast(old ? 'Бронь обновлена' : 'Бронь сохранена');
+  });
+
+  /* ---------- Форма костюма ---------- */
+  $('c-status').innerHTML = Object.keys(CSTATUS).map(function (s) { return '<option value="' + s + '">' + CSTATUS[s] + '</option>'; }).join('');
+  $('c-colors').innerHTML = Object.keys(COATS).map(function (k) {
+    return '<label><input type="radio" name="coat" value="' + k + '"><span>' + coat(k) + COATS[k].label + '</span></label>';
+  }).join('');
+
+  function openCostume(c) {
+    editingCostume = c ? c.id : null;
+    $('cs-title').textContent = c ? 'Изменить костюм' : 'Новый костюм';
+    C.elements.name.value = c ? c.name : '';
+    C.elements.qty.value = 1;
+    $('c-qty-field').hidden = !!c;
+    C.elements.status.value = c ? c.status : 'ready';
+    C.elements.note.value = c ? c.note : '';
+    C.elements.coat.value = c ? c.coat : 'red';
+    $('c-delete').hidden = !c;
+    openSheet($('dlg-costume'), C);
+  }
+  function nextNum(name, exceptId) {
+    return db.costumes.reduce(function (m, c) { return c.name === name && c.id !== exceptId ? Math.max(m, c.num) : m; }, 0) + 1;
+  }
+  C.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var el = C.elements, name = el.name.value.trim().replace(/\s+/g, ' '), qty = Number(el.qty.value);
+    var ok1 = setErr('e-name', 'c-name', name ? '' : 'Введите название');
+    var ok2 = editingCostume || setErr('e-qty', 'c-qty', Number.isInteger(qty) && qty >= 1 && qty <= 30 ? '' : 'От 1 до 30 штук');
+    if (!ok1) { $('c-name').focus(); return; }
+    if (!ok2) { $('c-qty').focus(); return; }
+    var data = { name: name, status: el.status.value, note: el.note.value.trim(), coat: el.coat.value };
+    var c = editingCostume && costume(editingCostume);
+    if (c) {
+      if (c.name !== name) data.num = nextNum(name, c.id);
+      Object.assign(c, data);
+    } else {
+      for (var i = 0; i < qty; i++) db.costumes.push(Object.assign({ id: uid(), num: nextNum(name) }, data));
+    }
+    var saved = save();
+    $('dlg-costume').close();
+    render();
+    if (saved) toast(c ? 'Костюм обновлён' : qty > 1 ? 'Добавлено костюмов: ' + qty : 'Костюм добавлен');
+  });
+  $('c-delete').addEventListener('click', async function () {
+    var c = costume(editingCostume);
+    if (!c) return;
+    var n = activeFor(c.id).length;
+    var ok = await ask('Удалить «' + labelOf(c) + '»?', n ? 'На него ещё есть активные брони: ' + n + '. Они останутся в списке, но костюм пропадёт со склада.' : 'Костюм пропадёт со склада.', [
+      { label: 'Оставить', value: false },
+      { label: 'Удалить костюм', value: true, kind: 'primary' }
+    ]);
+    if (!ok) return;
+    $('dlg-costume').close();
+    change('Костюм удалён', function () {
+      db.bookings.forEach(function (b) { if (b.costumeId === c.id) b.costumeLabel = labelOf(c); });
+      db.costumes = db.costumes.filter(function (x) { return x.id !== c.id; });
+    });
+  });
+
+  /* ---------- Действия ---------- */
+  var actions = {
+    tab: function (el) { ui.tab = el.dataset.val; render(); window.scrollTo(0, 0); },
+    filter: function (el) {
+      ui.filter = el.dataset.val;
+      render();
+      var n = document.querySelector('.chip[aria-pressed="true"]'), box = $('filters');
+      if (n) box.scrollLeft = n.offsetLeft - (box.clientWidth - n.offsetWidth) / 2;
+    },
+    'clear-q': function () { ui.q = ''; $('q').value = ''; render(); },
+    'booking-new': function () { openBooking(null); },
+    'book-eve': function (el) {
+      var g = gaps(el.dataset.id, EVE), t = at(EVE, '15:00');
+      var fits = g.list.some(function (x) { return x[0] <= t && x[1] > t; });
+      var last = g.list[g.list.length - 1];
+      openBooking(null, { date: EVE, costumeId: el.dataset.id, time: fits || !last ? '15:00' : hm(last[0]) });
+    },
+    edit: function (el) { openBooking(booking(el.dataset.id)); },
+    'delete': async function (el) {
+      var b = booking(el.dataset.id);
+      var ok = await ask('Удалить бронь?', b.client + ', ' + shortDT(start(b)) + '\n' + bookingLabel(b), [
+        { label: 'Оставить', value: false },
+        { label: 'Удалить бронь', value: true, kind: 'primary' }
+      ]);
+      if (ok) change('Бронь удалена', function () { db.bookings = db.bookings.filter(function (x) { return x.id !== b.id; }); });
+    },
+    status: function (el) {
+      var b = booking(el.dataset.id), s = el.dataset.val;
+      if (b.status === s) return;
+      change('Статус: ' + STATUS[s].toLowerCase(), function () { b.status = s; });
+    },
+    paid: function (el) { var b = booking(el.dataset.id); change('Доплата получена', function () { b.paid = true; }); },
+    'dep-in': function (el) { var b = booking(el.dataset.id); change('Залог получен', function () { b.depIn = true; }); },
+    'dep-out': function (el) { var b = booking(el.dataset.id); change('Залог возвращён', function () { b.depOut = true; }); },
+    wa: function (el) { copy(whatsappText(booking(el.dataset.id)), 'Скопировано, вставьте в WhatsApp'); },
+    'export': function () {
+      if (ui.filter === 'free') { copy(freeText(), 'Список свободных скопирован'); return; }
+      var items = visible();
+      if (!items.length) { toast('Копировать нечего: список пуст'); return; }
+      copy(exportText(items), 'Скопировано: ' + bookingsWord(items.length));
+    },
+    reset: async function () {
+      var r = await ask('Что сбросить?', 'Сейчас записано: ' + bookingsWord(db.bookings.length) + ', костюмов: ' + db.costumes.length + '.', [
+        { label: 'Ничего, отмена', value: false },
+        { label: 'Удалить все брони', value: 'bookings', kind: 'danger' },
+        { label: 'Удалить брони и вернуть начальный склад', value: 'all', kind: 'danger' }
+      ]);
+      if (!r) return;
+      ui.filter = 'all'; ui.q = ''; $('q').value = '';
+      change(r === 'all' ? 'Всё сброшено' : 'Все брони удалены', function () {
+        db.bookings = [];
+        if (r === 'all') db.costumes = seed();
+      });
+    },
+    'costume-new': function () { openCostume(null); },
+    'costume-edit': function (el) { openCostume(costume(el.dataset.id)); }
+  };
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (el && actions[el.dataset.act]) actions[el.dataset.act](el);
+  });
+  document.addEventListener('change', function (e) {
+    var id = e.target.dataset && e.target.dataset.costumeStatus;
+    if (!id) return;
+    var c = costume(id), v = e.target.value;
+    change(labelOf(c) + ': ' + CSTATUS[v].toLowerCase(), function () { c.status = v; });
+  });
+  $('q').addEventListener('input', function (e) { ui.q = e.target.value; renderList(); });
+
+  // Вторая вкладка с приложением не затрёт свежие данные
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { db = load(); render(); } });
+  // Просьба к браузеру не чистить данные при нехватке места
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+
+  render();
+})();
+</script>
+</body>
+</html>
